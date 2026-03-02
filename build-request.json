@@ -1,0 +1,133 @@
+{
+  "kind": "build_request",
+  "title": "Add Page Name Changer and Button URL Setting to Admin Panel",
+  "projectName": "BTC Club Referral",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Add a 'Page Name' field to the backend content model that stores a customizable page/site name string, with a getter and admin-only setter function.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-20"
+        ],
+        "quotes": [
+          "Make a page name changer and button url setting in the admin panel so the page can be uses for other projects"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores a mutable pageName string with a sensible default (e.g., 'BTC Club Referral')",
+        "An admin-only updatePageName(name: Text) method exists and persists the value",
+        "A public getPageName() query method returns the current page name"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Add a 'Button URL' field to the backend content model that stores a customizable CTA/referral button URL string, with a getter and admin-only setter function.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-20"
+        ],
+        "quotes": [
+          "button url setting in the admin panel so the page can be uses for other projects"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores a mutable buttonUrl string with a sensible default (the existing Bitcoin Club referral URL)",
+        "An admin-only updateButtonUrl(url: Text) method exists and persists the value",
+        "A public getButtonUrl() query method returns the current button URL"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add a 'Page Settings' tab or section in the AdminPanel component with a 'Page Name' text input and a 'Button URL' text input, each with a save button that calls the corresponding backend setter. Display the current saved values as the input defaults.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-20"
+        ],
+        "quotes": [
+          "Make a page name changer and button url setting in the admin panel so the page can be uses for other projects"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin panel has a visible 'Page Settings' section or tab",
+        "Page Name input is pre-populated with the current value from the backend",
+        "Button URL input is pre-populated with the current value from the backend",
+        "Saving Page Name calls the backend updatePageName mutation and shows a success/error toast",
+        "Saving Button URL calls the backend updateButtonUrl mutation and shows a success/error toast"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Update the frontend so that the page title (document title, header branding, and meta tags) uses the dynamic Page Name from the backend instead of any hardcoded 'Bitcoin Club' or 'BTC Club Referral' strings.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-20"
+        ],
+        "quotes": [
+          "so the page can be uses for other projects"
+        ]
+      },
+      "acceptanceCriteria": [
+        "document.title reflects the current pageName value from the backend",
+        "Header branding text reflects the current pageName value",
+        "OG/Twitter meta tags use the dynamic pageName value"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Update the Hero section CTA button and the CallToAction section referral button to use the dynamic Button URL from the backend instead of any hardcoded referral URL.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-20"
+        ],
+        "quotes": [
+          "button url setting in the admin panel so the page can be uses for other projects"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero CTA button href/onClick opens the buttonUrl value fetched from the backend",
+        "CallToAction referral button href/onClick opens the buttonUrl value fetched from the backend",
+        "If buttonUrl is empty or not set, buttons fall back to a safe default or are disabled with a visible placeholder message"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add React Query hooks in useQueries.ts for fetching pageName and buttonUrl from the backend, and mutation hooks for updatePageName and updateButtonUrl, following the existing hook patterns.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-20"
+        ],
+        "quotes": [
+          "Make a page name changer and button url setting in the admin panel"
+        ]
+      },
+      "acceptanceCriteria": [
+        "usePageName query hook exists and returns the current page name",
+        "useButtonUrl query hook exists and returns the current button URL",
+        "useUpdatePageName mutation hook calls backend and invalidates the pageName query on success",
+        "useUpdateButtonUrl mutation hook calls backend and invalidates the buttonUrl query on success"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must remain in backend/main.mo as a single actor",
+    "Do not edit files listed in frontend.immutablePaths",
+    "Admin-only setter functions must enforce existing access control patterns"
+  ],
+  "nonGoals": [
+    "Renaming or changing the live domain or canister URL",
+    "Adding multi-tenant or multi-project backend support",
+    "Changing any other existing content fields beyond page name and button URL"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add Page Name Changer and Button URL Setting to Admin Panel",
+  "requirements": [
+    {
+      "id": "REQ-3",
+      "summary": "Add a 'Page Settings' tab in the AdminPanel component with inputs for Page Name and Button URL, pre-populated with current backend values, and save buttons that call backend setters with toast notifications.",
+      "acceptanceCriteria": [
+        "Admin panel has a visible 'Page Settings' section or tab",
+        "Page Name input is pre-populated with the current value from the backend",
+        "Button URL input is pre-populated with the current value from the backend",
+        "Saving Page Name calls the backend updatePageName mutation and shows a success/error toast",
+        "Saving Button URL calls the backend updateButtonUrl mutation and shows a success/error toast"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AdminPanel.tsx",
+          "operation": "modify",
+          "description": "Add a new 'Page Settings' tab to the existing tabbed interface. Create a new tab content section that displays two input groups: one for Page Name (using usePageName hook to fetch and display current value) and one for Button URL (using useButtonUrl hook to fetch and display current value). Each input group includes a text input field and a save button. Wire the save buttons to useUpdatePageName and useUpdateButtonUrl mutation hooks respectively. Display toast notifications on mutation success or failure. Follow the existing tab pattern and styling conventions used in other tabs like Content, SEO, and Testimonials."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Update the frontend to use the dynamic Page Name from the backend for document title, header branding, and meta tags instead of hardcoded 'Bitcoin Club' or 'BTC Club Referral' strings.",
+      "acceptanceCriteria": [
+        "document.title reflects the current pageName value from the backend",
+        "Header branding text reflects the current pageName value",
+        "OG/Twitter meta tags use the dynamic pageName value"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add usePageName query hook to fetch the dynamic page name from the backend. Update the useEffect that sets document.title to use the fetched pageName value instead of or as a fallback to meta.title from content. Update the meta tag setting logic to include the pageName in OG and Twitter card meta tags (og:site_name, twitter:site). Ensure the pageName query is enabled and handle loading states appropriately."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Add usePageName query hook to fetch the dynamic page name from the backend. Replace the hardcoded 'Bitcoin Club' text in the header branding section with the fetched pageName value. Add a loading state handler that displays a placeholder or the default name while the query is fetching. Ensure the branding text updates reactively when the pageName changes in the admin panel."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Update the Hero section CTA button and the CallToAction section referral button to use the dynamic Button URL from the backend instead of hardcoded referral URLs.",
+      "acceptanceCriteria": [
+        "Hero CTA button href/onClick opens the buttonUrl value fetched from the backend",
+        "CallToAction referral button href/onClick opens the buttonUrl value fetched from the backend",
+        "If buttonUrl is empty or not set, buttons fall back to a safe default or are disabled with a visible placeholder message"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Hero.tsx",
+          "operation": "modify",
+          "description": "Add useButtonUrl query hook to fetch the dynamic button URL from the backend. Update the CTA button's click handler to use the fetched buttonUrl value instead of the hardcoded Bitcoin Club referral URL. Implement a fallback mechanism: if buttonUrl is empty or undefined, either use a safe default URL or disable the button with a visible placeholder message. Ensure the button updates reactively when the buttonUrl changes in the admin panel."
+        },
+        {
+          "path": "frontend/src/components/CallToAction.tsx",
+          "operation": "modify",
+          "description": "Add useButtonUrl query hook to fetch the dynamic button URL from the backend. Update the referral button's click handler and window.open call to use the fetched buttonUrl value instead of the hardcoded Bitcoin Club referral URL. Implement a fallback mechanism: if buttonUrl is empty or undefined, either use a safe default URL or disable the button with a visible placeholder message (e.g., 'Button URL not configured'). Ensure the button updates reactively when the buttonUrl changes in the admin panel and continues to track referral clicks via useTrackReferralClick."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add React Query hooks in useQueries.ts for fetching pageName and buttonUrl from the backend, and mutation hooks for updatePageName and updateButtonUrl, following existing hook patterns.",
+      "acceptanceCriteria": [
+        "usePageName query hook exists and returns the current page name",
+        "useButtonUrl query hook exists and returns the current button URL",
+        "useUpdatePageName mutation hook calls backend and invalidates the pageName query on success",
+        "useUpdateButtonUrl mutation hook calls backend and invalidates the buttonUrl query on success"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add four new hooks following the existing patterns in this file. Add usePageName query hook that calls actor.getPageName() with queryKey ['pageName'], enabled when actor exists. Add useButtonUrl query hook that calls actor.getButtonUrl() with queryKey ['buttonUrl'], enabled when actor exists. Add useUpdatePageName mutation hook that accepts a newName parameter, calls actor.updatePageName(newName), invalidates the ['pageName'] query on success, and shows success/error toast notifications. Add useUpdateButtonUrl mutation hook that accepts a newUrl parameter, calls actor.updateButtonUrl(newUrl), invalidates the ['buttonUrl'] query on success, and shows success/error toast notifications. Use the same error handling and toast patterns as existing mutation hooks in this file."
+        }
+      ]
+    }
+  ]
+}

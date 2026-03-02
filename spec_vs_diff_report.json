@@ -1,0 +1,48 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-02T07:57:13.029Z",
+  "summary": "The diff implements all six requirements comprehensively. REQ-1 and REQ-2 are covered in backend/main.mo with pageName/buttonUrl fields, getters, and admin-only setters. REQ-3 is covered in AdminPanel.tsx with a Page Settings tab. REQ-4 is covered in App.tsx (document.title, OG/Twitter meta) and Header.tsx (branding). REQ-5 is covered in Hero.tsx and CallToAction.tsx with dynamic buttonUrl and fallback/disabled state. REQ-6 is covered in useQueries.ts with all four hooks. One notable gap: the buttonUrl default is a generic placeholder rather than the existing Bitcoin Club referral URL as specified.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Backend stores a mutable buttonUrl string with a sensible default (the existing Bitcoin Club referral URL)",
+      "reason": "The diff sets the buttonUrl default to 'https://example.com/signup' (a generic placeholder) rather than the existing Bitcoin Club referral URL as specified in the acceptance criteria.",
+      "evidence": [
+        "backend/main.mo",
+        "backend/migration.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "AdminTools component with clickable buttons for five major ad services (Google, Facebook, Twitter, TikTok, Reddit) and campaign tips section",
+      "reason": "The build request does not mention an Ad Tools tab or any advertising service integration. This is an entirely new feature not requested.",
+      "evidence": [
+        "frontend/src/components/AdminTools.tsx",
+        "frontend/src/components/AdminPanel.tsx"
+      ]
+    },
+    {
+      "description": "Migration module (backend/migration.mo) providing a formal schema migration from OldActor to NewActor",
+      "reason": "The build request does not mention or require a migration module. While potentially useful for production upgrades, it was not requested.",
+      "evidence": [
+        "backend/migration.mo"
+      ]
+    }
+  ],
+  "confidence": 0.88,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AdminPanel.tsx",
+    "frontend/src/components/CallToAction.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/Hero.tsx",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "project_state.json"
+  ]
+}

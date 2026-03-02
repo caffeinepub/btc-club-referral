@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        
+        /* Bitcoin-themed color palette - Light Mode */
+        --background: 0.98 0 0;
+        --foreground: 0.15 0 0;
+        --card: 1 0 0;
+        --card-foreground: 0.15 0 0;
+        --popover: 1 0 0;
+        --popover-foreground: 0.15 0 0;
+        
+        /* Bitcoin Orange/Gold Primary */
+        --primary: 0.65 0.18 45;
+        --primary-foreground: 1 0 0;
+        
+        /* Complementary Secondary */
+        --secondary: 0.95 0.02 45;
+        --secondary-foreground: 0.15 0 0;
+        
+        --muted: 0.96 0.01 45;
+        --muted-foreground: 0.50 0.02 45;
+        
+        --accent: 0.96 0.02 45;
+        --accent-foreground: 0.15 0 0;
+        
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0 0;
+        
+        --border: 0.90 0.01 45;
+        --input: 0.90 0.01 45;
+        --ring: 0.65 0.18 45;
+        
+        /* Bitcoin-themed chart colors */
+        --chart-1: 0.65 0.18 45;
+        --chart-2: 0.70 0.15 60;
+        --chart-3: 0.60 0.20 30;
+        --chart-4: 0.75 0.12 75;
+        --chart-5: 0.55 0.22 20;
+        
+        /* Bitcoin brand colors */
+        --bitcoin-primary: 0.65 0.18 45;
+        --bitcoin-secondary: 0.70 0.15 60;
+    }
+
+    .dark {
+        /* Dark mode with Bitcoin theme */
+        --background: 0.12 0.02 45;
+        --foreground: 0.98 0.01 45;
+        --card: 0.18 0.02 45;
+        --card-foreground: 0.98 0.01 45;
+        --popover: 0.15 0.02 45;
+        --popover-foreground: 0.98 0.01 45;
+        
+        /* Bitcoin Orange/Gold - adjusted for dark mode */
+        --primary: 0.70 0.20 45;
+        --primary-foreground: 0.12 0.02 45;
+        
+        --secondary: 0.22 0.03 45;
+        --secondary-foreground: 0.98 0.01 45;
+        
+        --muted: 0.22 0.03 45;
+        --muted-foreground: 0.65 0.05 45;
+        
+        --accent: 0.28 0.05 45;
+        --accent-foreground: 0.98 0.01 45;
+        
+        --destructive: 0.60 0.22 27;
+        --destructive-foreground: 0.98 0.01 45;
+        
+        --border: 0.25 0.03 45;
+        --input: 0.25 0.03 45;
+        --ring: 0.70 0.20 45;
+        
+        /* Bitcoin-themed chart colors - dark mode */
+        --chart-1: 0.70 0.20 45;
+        --chart-2: 0.75 0.18 60;
+        --chart-3: 0.65 0.22 30;
+        --chart-4: 0.80 0.15 75;
+        --chart-5: 0.60 0.24 20;
+        
+        /* Bitcoin brand colors - dark mode */
+        --bitcoin-primary: 0.70 0.20 45;
+        --bitcoin-secondary: 0.75 0.18 60;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+    
+    /* Smooth scrolling */
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+    
+    ::-webkit-scrollbar-track {
+        @apply bg-background;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        @apply bg-muted-foreground/30 rounded-full;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-muted-foreground/50;
+    }
+}
+
+@layer utilities {
+    /* Gradient animation for hero text */
+    @keyframes gradient {
+        0%, 100% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+    }
+    
+    .animate-gradient {
+        background-size: 200% 200%;
+        animation: gradient 8s ease infinite;
+    }
+    
+    /* Delay utilities for staggered animations */
+    .delay-300 {
+        animation-delay: 300ms;
+    }
+    
+    .delay-700 {
+        animation-delay: 700ms;
+    }
+    
+    .delay-1000 {
+        animation-delay: 1000ms;
+    }
+}

@@ -1,0 +1,87 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-page-settings-tab-or-section-in-the-adminpanel-component-with-a-page-name-text-input-and-a-button-url-text-input-each-with-a-save-button-that-calls-the-corresponding-backend-setter-display-the-current-saved-values-as-the-input-defaults",
+      "featureTitle": "Add a 'Page Settings' tab or section in the AdminPanel component with a 'Page Name' text input and a 'Button URL' text input, each with a save button that calls the corresponding backend setter. Display the current saved values as the input defaults.",
+      "files": [
+        "frontend/src/components/AdminPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "http-outcalls@3.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-frontend-so-that-the-page-title-document-title-header-branding-and-meta-tags-uses-the-dynamic-page-name-from-the-backend-instead-of-any-hardcoded-bitcoin-club-or-btc-club-referral-strings",
+      "featureTitle": "Update the frontend so that the page title (document title, header branding, and meta tags) uses the dynamic Page Name from the backend instead of any hardcoded 'Bitcoin Club' or 'BTC Club Referral' strings.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Header.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "http-outcalls@3.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-hero-section-cta-button-and-the-calltoaction-section-referral-button-to-use-the-dynamic-button-url-from-the-backend-instead-of-any-hardcoded-referral-url",
+      "featureTitle": "Update the Hero section CTA button and the CallToAction section referral button to use the dynamic Button URL from the backend instead of any hardcoded referral URL.",
+      "files": [
+        "frontend/src/components/CallToAction.tsx",
+        "frontend/src/components/Hero.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "http-outcalls@3.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-react-query-hooks-in-usequeries-ts-for-fetching-pagename-and-buttonurl-from-the-backend-and-mutation-hooks-for-updatepagename-and-updatebuttonurl-following-the-existing-hook-patterns",
+      "featureTitle": "Add React Query hooks in useQueries.ts for fetching pageName and buttonUrl from the backend, and mutation hooks for updatePageName and updateButtonUrl, following the existing hook patterns.",
+      "files": [
+        "frontend/src/hooks/useQueries.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "http-outcalls@3.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

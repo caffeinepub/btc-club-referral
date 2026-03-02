@@ -1,0 +1,14 @@
+{
+  "frontend/src/App.tsx": "Main application component that now fetches `pageName` via `usePageName` and uses it to set `document.title`, `og:title`, `og:site_name`, `twitter:title`, and `twitter:site` meta tags dynamically, falling back to content meta title when pageName is not yet loaded.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks for all backend operations, now including `usePageName`, `useButtonUrl`, `useUpdatePageName`, and `useUpdateButtonUrl` hooks alongside all existing content, testimonial, analytics, automation, and tracking hooks.",
+  "frontend/src/components/Header.tsx": "Fixed header component that now fetches the dynamic page name from the backend via `usePageName` and displays it as the branding text, falling back to \"Bitcoin Club\" while loading.",
+  "frontend/src/components/Hero.tsx": "Hero section that now fetches the referral button URL dynamically via `useButtonUrl`; the CTA button is disabled with a warning message when no URL is configured, and opens the dynamic URL on click.",
+  "frontend/src/components/About.tsx": "About section displaying the referral program benefits in a responsive grid with hover effects.",
+  "frontend/src/components/Testimonials.tsx": "Testimonials section that displays either a single rotating testimonial when automation is enabled or default testimonials, with live automation indicator.",
+  "frontend/src/components/CallToAction.tsx": "Final CTA section that now fetches the referral button URL dynamically via `useButtonUrl`; the button is disabled with a warning when no URL is set, and uses the dynamic URL on click.",
+  "frontend/src/components/Footer.tsx": "Simple footer with copyright notice and caffeine.ai attribution with animated heart icon.",
+  "frontend/src/components/AdminPanel.tsx": "Comprehensive admin dashboard with six tabs (Analytics, Automation, Content, Testimonials, Page Settings, Ad Tools); the new Page Settings tab lets admins update the page name and referral button URL with pre-populated inputs, save buttons with inline loading spinners, and current-value display.",
+  "frontend/src/index.css": "Global styles with Bitcoin-themed OKLCH color system featuring orange/gold accents, custom scrollbar, and gradient animations for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with Bitcoin brand colors (orange/gold theme) and custom design tokens.",
+  "frontend/src/components/AdminTools.tsx": "New component displaying a dashboard-style interface with clickable buttons for five major ad services (Google, Facebook, Twitter, TikTok, Reddit) that open in new tabs, plus campaign tips section with best practices."
+}

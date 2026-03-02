@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "A BTC club referral campaign app with an admin panel. User wants to add customization features to make the admin panel reusable for other projects.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-add-a-page-settings-tab-or-section-in-the-adminpanel-component-with-a-page-name-text-input-and-a-button-url-text-input-each-with-a-save-button-that-calls-the-corresponding-backend-setter-display-the-current-saved-values-as-the-input-defaults",
+      "title": "Add a 'Page Settings' tab or section in the AdminPanel component with a 'Page Name' text input and a 'Button URL' text input, each with a save button that calls the corresponding backend setter. Display the current saved values as the input defaults.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-frontend-so-that-the-page-title-document-title-header-branding-and-meta-tags-uses-the-dynamic-page-name-from-the-backend-instead-of-any-hardcoded-bitcoin-club-or-btc-club-referral-strings",
+      "title": "Update the frontend so that the page title (document title, header branding, and meta tags) uses the dynamic Page Name from the backend instead of any hardcoded 'Bitcoin Club' or 'BTC Club Referral' strings.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-hero-section-cta-button-and-the-calltoaction-section-referral-button-to-use-the-dynamic-button-url-from-the-backend-instead-of-any-hardcoded-referral-url",
+      "title": "Update the Hero section CTA button and the CallToAction section referral button to use the dynamic Button URL from the backend instead of any hardcoded referral URL.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-react-query-hooks-in-usequeries-ts-for-fetching-pagename-and-buttonurl-from-the-backend-and-mutation-hooks-for-updatepagename-and-updatebuttonurl-following-the-existing-hook-patterns",
+      "title": "Add React Query hooks in useQueries.ts for fetching pageName and buttonUrl from the backend, and mutation hooks for updatePageName and updateButtonUrl, following the existing hook patterns.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Add page name changer setting in the admin panel",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add button URL setting in the admin panel so buttons can be reconfigured for other projects",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add a 'Page Name' field to the backend content model that stores a customizable page/site name string, with a getter and admin-only setter function.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add a 'Button URL' field to the backend content model that stores a customizable CTA/referral button URL string, with a getter and admin-only setter function.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "BTC club referral",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
